@@ -1,0 +1,200 @@
+* {
+    font-family: "Outfit", sans-serif;
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+:root {
+    --base-clr: hsl(220, 24%, 7%); /* Deep luxe charcoal base */
+    --line-clr: #2a2c33; /* Muted divider, softer contrast */
+    --hover-clr: #1a1d26; /* Slightly lifted for hover depth */
+    --text-color: #e8e8f2; /* Elegant off-white */
+    --accent-clr: #176a3a; /* Rolex green – classic, deep emerald */
+    --accent-hover-clr: #1d8247; /* Highlighted emerald for hovers */
+    --gold-accent: #d4af37; /* Luxe gold detailing */
+    --secondary-text-clr: #a6a8b6; /* Subtle, refined secondary text */
+    --highlight-clr: #3cb371; /* Optional pop: modern green highlight */
+}
+body{
+    background-color: var(--base-clr);
+}
+.base {
+    line-height: 1rem;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+.sidebar {
+    justify-content: end;
+    box-sizing: border-box;
+    height: 100vh;
+    width: 250px;
+    padding: 1em 5px;
+    background-color: var(--base-clr);
+    border-left: 1px solid var(--line-clr);
+    position: sticky;
+    top: 0;
+    align-self: flex-end;
+    transition: 300ms ease-in-out;
+    overflow: hidden;
+    text-wrap: nowarp;
+    border-radius: 30px;
+    font-weight: 600;
+}
+.sidebar ul {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    list-style: none;
+}
+.sidebar > ul > li:first-child {
+    display: flex;
+    justify-self: flex-start;
+    margin-bottom: 16px;
+    .logo {
+        font-weight: 600;
+    }
+}
+.sidebar ul li.active a {
+    color: var(--accent-clr);
+    svg {
+        fill: var(--accent-clr);
+    }
+}
+
+.sidebar a,
+.sidebar .dropDown-btn,
+.sidebar .logo {
+    border-radius: 0.5em;
+    padding: 0.85em;
+    text-decoration: none;
+    color: var(--text-color);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    
+}
+.logo h2{
+    text-wrap: nowrap;
+}
+.logo{
+    min-width: 40px;
+}
+
+.dropDown-btn {
+    text-align: center;
+    background-color: transparent;
+    border: none;
+    font: inherit;
+    cursor: pointer;
+}
+.sidebar svg {
+    flex-shrink: 0;
+    fill: var(--text-color);
+}
+.sidebar a span,
+.sidebar .dropDown-btn span {
+    flex-grow: 1;
+}
+.dropDown-btn span {
+    flex-grow: 1;
+    text-align: start;
+}
+.sidebar a:hover,
+.sidebar .dropDown-btn:hover {
+    background-color: var(--hover-clr);
+}
+
+.sidebar .sub-menu {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: 300ms ease-in-out;
+
+    > div {
+        overflow: hidden;
+    }
+}
+.sidebar .sub-menu.show {
+    grid-template-rows: 1fr;
+}
+
+.dropDown-btn svg:last-child {
+    transition: transform 200ms ease;
+    transform: rotate(0deg);
+}
+.dropDown-btn svg.rotate {
+    transform: rotate(-180deg);
+}
+.sub-menu li {
+    padding-top: 2.5px;
+}
+.sidebar .sub-menu a {
+    padding-left: 2em;
+}
+.toggle-btn {
+    margin-right: 1em;
+    padding: 1em;
+    border: none;
+    border-radius: 0.5em;
+    background-color: transparent;
+    cursor: pointer;
+    > svg {
+        fill: var(--text-color);
+        transition: transform 300ms ease;
+    }
+}
+.toggle-btn:hover {
+    background-color: var(--hover-clr);
+}
+.rotate-toggle svg {
+    transform: rotate(180deg);
+}
+
+.sidebar.close {
+    width: 60px;
+
+    > ul li a span {
+        display: none;
+    }
+    .sub-menu {
+        opacity: 0;
+        width: 0;
+        overflow: hidden;
+        display: inline-block;
+        transition: opacity 0.3s ease, width 0.3s ease;
+        * {
+            display: none;
+        }
+        .dropDown-btn {
+            span {
+                overflow: hidden;
+                width: 0;
+            }
+            svg {
+                flex-shrink: 0;
+            }
+            .arrow {
+                width: 0;
+            }
+        }
+    }
+}
+
+
+
+/* main section  */
+
+main{
+    box-sizing: border-box;
+    display: grid;
+    grid-template-areas: 1fr;
+    background-color: var(--base-clr);
+}
+.container {
+    display: grid;
+    grid-template-rows: 1fr 2fr;
+    margin: 30px;
+    background-color: hsl(220, 24%, 10%); 
+    border-radius: 30px;
+}
